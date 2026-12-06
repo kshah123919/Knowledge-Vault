@@ -1,0 +1,1 @@
+export const DB_NAME = 'knowledge_vault';
