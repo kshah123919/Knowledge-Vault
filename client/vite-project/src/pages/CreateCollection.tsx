@@ -3,21 +3,34 @@ import { useState } from 'react';
 import toast from "react-hot-toast";
 import api from '../services/api';
 import { FolderPlus, Lock, Globe } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 function CreateCollection() {
+    const navigate = useNavigate();
+
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [visibility, setVisibility] = useState("");
 
     const createcollection = async () => {
+        if (!title.trim() || !description.trim() || !visibility) {
+            toast.error("Please fill in all fields");
+            return;
+        }
+
         try {
-            await api.post(`/api/v1/collections`, {
+            const response = await api.post(`/api/v1/collections`, {
                 title,
                 description,
                 visibility
             });
 
-            toast.success("Collection created ");
+            toast.success("Collection created successfully");
+
+            const collectionId = response.data.collection._id;
+
+            navigate(`/collections/${collectionId}`);
+
         } catch (error) {
             console.log(error);
             toast.error("Error while creating collection");
