@@ -4,6 +4,11 @@ import { uploadOnCloudinary,
     deleteFromCloudinary
  } from "../utils/cloudinary.js";
 import jwt from "jsonwebtoken";
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+};
 const registerUser = async (req, res) => {
    //console.log(req.body);
  const{fullName,username,email,password}=req.body;
@@ -69,10 +74,7 @@ await user.save({  //you're only updating the refresh token. so thats why i wrot
     validateBeforeSave: false
 });
 
-const options={
-  httpOnly:true,
-  secure:false
-}
+const options = cookieOptions;
 return res.
 cookie("refreshToken", refreshToken, options)
 .cookie("accessToken", accessToken, options)
@@ -107,10 +109,7 @@ const logoutUser = async (req, res) => {
 
     console.log(updatedUser);
 
-    const options = {
-        httpOnly: true,
-        secure: false // use false while testing on localhost if needed
-    };
+   const options = cookieOptions;
 
     return res
         .clearCookie("refreshToken", options)
@@ -150,10 +149,7 @@ try {
     await user.save({  //you're only updating the refresh token. so thats why i wrote this 
         validateBeforeSave: false
     });
-    const options={
-        httpOnly:true,
-        secure:false
-    }
+    const options = cookieOptions;
     return res
     .cookie("accessToken", accessToken, options)
     .cookie("refreshToken", refreshToken, options)
