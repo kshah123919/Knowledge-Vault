@@ -6,11 +6,13 @@ import resourceRouter from "./routes/resource.routes.js";
 import collectionRouter from "./routes/collection.routes.js";
 import dashboardRouter from "./routes/dashboard.routes.js";
 const app = express();
-app.use(cors({
+
+const corsOptions = {
     origin: (origin, callback) => {
         const allowed =
             !origin ||
             origin === "http://localhost:5173" ||
+            /^https:\/\/knowledge-vault-[a-z0-9-]+\.vercel\.app$/.test(origin) ||
             /^https:\/\/knowledge-vault-[a-z0-9-]+-krishshah062021-7805s-projects\.vercel\.app$/.test(origin);
 
         if (allowed) {
@@ -20,7 +22,10 @@ app.use(cors({
         }
     },
     credentials: true
-}));
+};
+
+app.use(cors(corsOptions));
+
 app.use(express.json());
 app.use(cookieParser());
 //Middleware should be added before the routes that depend on it.
