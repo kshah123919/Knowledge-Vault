@@ -9,7 +9,8 @@ const app = express();
 app.use(cors({
     origin: [
         "http://localhost:5173",
-        "https://knowledge-vault-7fl4gemwh-krishshah062021-7805s-projects.vercel.app"
+        "https://knowledge-vault-7fl4gemwh-krishshah062021-7805s-projects.vercel.app",
+        "https://knowledge-vault-psh324051-krishshah062021-7805s-projects.vercel.app"
     ],
     credentials: true
 }));
