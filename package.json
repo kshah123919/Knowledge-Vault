@@ -6,7 +6,7 @@
     "javascript",
     "backend"
   ],
-  "license": "ISC",
+  "license": "UNLICENSED",
   "author": "krish shah",
   "type": "module",
   "main": "src/index.js",
