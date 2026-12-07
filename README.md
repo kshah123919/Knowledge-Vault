@@ -166,7 +166,7 @@ Knowledge Vault is being developed to strengthen practical full-stack developmen
 ---
 ## © Copyright
 
-Copyright © 2026 Krishna Shah. All rights reserved.
+Copyright © 2026 Krish Shah. All rights reserved.
 
 The source code of Knowledge Vault is proprietary.
 Unauthorized copying, modification, redistribution,
