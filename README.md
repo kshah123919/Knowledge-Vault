@@ -163,7 +163,7 @@ Knowledge Vault is being developed to strengthen practical full-stack developmen
 **Krish Shah**
 
 
----
+
 ## © Copyright
 
 Copyright © 2026 Krish Shah. All rights reserved.
