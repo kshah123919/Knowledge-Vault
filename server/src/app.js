@@ -7,7 +7,10 @@ import collectionRouter from "./routes/collection.routes.js";
 import dashboardRouter from "./routes/dashboard.routes.js";
 const app = express();
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: [
+        "http://localhost:5173",
+        "https://knowledge-vault-7fl4gemwh-krishshah062021-7805s-projects.vercel.app"
+    ],
     credentials: true
 }));
 app.use(express.json());
