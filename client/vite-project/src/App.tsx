@@ -3,7 +3,6 @@ import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import DashboardLayout from "./layouts/DashboardLayout";
 import { Toaster } from "react-hot-toast";
-import Navbar from "./components/Navbar";
 import Dashboard from "./pages/Dashboard";
 import ResourceDetails from "./pages/ResourceDetails";
 import Resources from "./pages/Resources";
@@ -25,7 +24,7 @@ function App() {
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/navbar" element={<Navbar />} />
+       
           {/* Application routes */}
           <Route element={<DashboardLayout />}>
 

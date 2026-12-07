@@ -1,6 +1,9 @@
 import { Menu, User } from "lucide-react";
 import { Link } from "react-router-dom";
-function Navbar({ toggleSidebar }) {
+interface NavbarProps {
+  toggleSidebar: () => void;
+}
+function Navbar({ toggleSidebar }: NavbarProps) {
   return (
     <header className="w-full flex items-center justify-between px-4 py-3 border-b">
       <button
