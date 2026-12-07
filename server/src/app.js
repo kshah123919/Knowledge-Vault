@@ -7,11 +7,18 @@ import collectionRouter from "./routes/collection.routes.js";
 import dashboardRouter from "./routes/dashboard.routes.js";
 const app = express();
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://knowledge-vault-7fl4gemwh-krishshah062021-7805s-projects.vercel.app",
-        "https://knowledge-vault-psh324051-krishshah062021-7805s-projects.vercel.app"
-    ],
+    origin: (origin, callback) => {
+        const allowed =
+            !origin ||
+            origin === "http://localhost:5173" ||
+            /^https:\/\/knowledge-vault-[a-z0-9-]+-krishshah062021-7805s-projects\.vercel\.app$/.test(origin);
+
+        if (allowed) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
     credentials: true
 }));
 app.use(express.json());
