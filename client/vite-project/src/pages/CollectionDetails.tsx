@@ -267,9 +267,12 @@ function CollectionDetails() {
                   </div>
 
                   <div className="min-w-0">
-                    <h2 className="font-semibold text-sm !text-slate-800">
-                  {resource.title}
-                </h2>
+                    <Link
+                    to={`/resources/${resource._id}`}
+                    className="font-semibold text-sm text-slate-800 hover:text-indigo-600 hover:underline"
+                >
+                    {resource.title}
+                </Link>
 
                     <p className="text-xs text-slate-500 mt-1">
                       {resource.category}
